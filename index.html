@@ -1,1 +1,28 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Babacar Doumbouya — Portfolio robotique</title><link rel="stylesheet" href="style.css"><script defer src="projects.js"></script><script defer src="app.js"></script></head><body><header><nav><a class="brand" href="#">BD <span>/ PORTFOLIO</span></a><a href="#projets">Projets</a><a href="#apropos">À propos</a></nav></header><main id="app"></main><footer>Babacar Doumbouya · Portfolio évolutif · Décembre 2026</footer><dialog id="viewer"><button aria-label="Fermer" id="close">×</button><img alt="Illustration agrandie"></dialog></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babacar Doumbouya — Robotics Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="i18n.js"></script>
+<script defer src="projects.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="#">BD <span>/ PORTFOLIO</span></a>
+<a href="#projets" data-ui="projects">Projects</a>
+<a href="#apropos" data-ui="about">About</a>
+<div class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="fr" aria-pressed="false">FR</button>
+</div>
+</nav>
+</header>
+<main id="app"></main>
+<footer data-ui="footer">Babacar Doumbouya · Evolving portfolio · December 2026</footer>
+<dialog id="viewer"><button aria-label="Close" id="close">×</button><img alt="Enlarged illustration"></dialog>
+</body>
+</html>

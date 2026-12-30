@@ -46,4 +46,36 @@ app.innerHTML=`<a class="back" href="#projets">← Tous les projets</a><p class=
 <section class="panel" id="pot-3"><p class="eyebrow">04 · Démonstrations</p><h2>Du concept au prototype</h2><div style="${grid}">${video(1)}${video(2)}</div></section><section class="panel" style="background:#20354B;color:#fff"><h2 style="color:inherit">Le système fonctionnait. Le jardinier, un peu moins.</h2><p>Ce premier PCB et cette intégration mécanique m’ont permis d’expérimenter la conception d’un objet électronique du quotidien. L’assemblage et l’ajout d’un éclairage restent des pistes d’amélioration.</p></section><a class="button secondary" href="#projets">Tous les projets</a>`;
 }
 
-function route(){const parts=location.hash.slice(1).split('/');const p=parts[0]==='projet'&&projects.find(x=>x.id===parts[1]);if(p&&p.id==='avatars'){const i=Number(parts[2]);if([1,2,3,4,5].includes(i)){avatarSection(p,i);document.title=p.sections[i===3?1:i].title+' — AVATARS'}else{avatarHome(p);document.title='AVATARS Project — Babacar Doumbouya'}window.scrollTo(0,0)}else if(p&&p.id==='optimizer'){optimizerPage();document.title=p.title+' — Babacar Doumbouya';window.scrollTo(0,0)}else if(p&&p.id==='flotte'){fleetPage();document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('fleet-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='collecteur'){collecteurPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('collecteur-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='pot'){potPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('pot-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='switchbot'){switchbotPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('switch-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='indonesie'){indonesiaPage();document.title=p.title+' — Babacar Doumbouya';window.scrollTo(0,0)}else if(p){project(p);document.title=p.title+' — Babacar Doumbouya';const target=parts[2]!==undefined&&document.getElementById('section-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else{home();document.title='Babacar Doumbouya — Portfolio robotique';const target=document.getElementById(parts[0]);target?target.scrollIntoView():window.scrollTo(0,0)}}window.addEventListener('hashchange',route);route();const dialog=document.querySelector('#viewer');app.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(b){dialog.querySelector('img').src=b.dataset.image;dialog.showModal()}});document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+function route(){const parts=location.hash.slice(1).split('/');const p=parts[0]==='projet'&&projects.find(x=>x.id===parts[1]);if(p&&p.id==='avatars'){const i=Number(parts[2]);if([1,2,3,4,5].includes(i)){avatarSection(p,i);document.title=p.sections[i===3?1:i].title+' — AVATARS'}else{avatarHome(p);document.title='AVATARS Project — Babacar Doumbouya'}window.scrollTo(0,0)}else if(p&&p.id==='optimizer'){optimizerPage();document.title=p.title+' — Babacar Doumbouya';window.scrollTo(0,0)}else if(p&&p.id==='flotte'){fleetPage();document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('fleet-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='collecteur'){collecteurPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('collecteur-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='pot'){potPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('pot-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='switchbot'){switchbotPage(p);document.title=p.title+' — Babacar Doumbouya';const target=document.getElementById('switch-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else if(p&&p.id==='indonesie'){indonesiaPage();document.title=p.title+' — Babacar Doumbouya';window.scrollTo(0,0)}else if(p){project(p);document.title=p.title+' — Babacar Doumbouya';const target=parts[2]!==undefined&&document.getElementById('section-'+parts[2]);target?target.scrollIntoView():window.scrollTo(0,0)}else{home();document.title='Babacar Doumbouya — Portfolio robotique';const target=document.getElementById(parts[0]);target?target.scrollIntoView():window.scrollTo(0,0)}applyLanguage()}window.addEventListener('hashchange',route);const dialog=document.querySelector('#viewer');app.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(b){dialog.querySelector('img').src=b.dataset.image;dialog.showModal()}});document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+let currentLang=I18N.defaultLang;
+const normalizeText=s=>String(s??'').replace(/\s+/g,' ').trim();
+const translateText=s=>{const k=normalizeText(s);return currentLang==='fr'||!k?s:(I18N.en[k]??s)};
+function translateTitle(title){return currentLang==='fr'?title:title.split(' — ').map(translateText).join(' — ')}
+function applyLanguage(){
+  const ui=I18N.ui[currentLang];
+  document.documentElement.lang=ui.htmlLang;
+  document.title=translateTitle(document.title);
+  document.querySelectorAll('[data-ui]').forEach(el=>{el.textContent=ui[el.dataset.ui]??el.textContent});
+  document.querySelector('#close').setAttribute('aria-label',ui.close);
+  document.querySelector('#viewer img').alt=currentLang==='fr'?'Illustration agrandie':'Enlarged illustration';
+  document.querySelector('.lang-switch').setAttribute('aria-label',ui.language);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===currentLang)));
+  if(currentLang==='fr')return;
+  const walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);
+  const nodes=[];let node;
+  while((node=walker.nextNode()))nodes.push(node);
+  nodes.forEach(n=>{const t=translateText(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t});
+  app.querySelectorAll('[alt],[aria-label],[title]').forEach(el=>{
+    for(const attr of ['alt','aria-label','title']){
+      if(el.hasAttribute(attr)){const t=translateText(el.getAttribute(attr));if(t!==el.getAttribute(attr))el.setAttribute(attr,t)}
+    }
+  });
+}
+function setLanguage(lang){
+  currentLang=lang==='fr'?'fr':'en';
+  try{localStorage.setItem('portfolio-lang',currentLang)}catch(e){}
+  route();
+}
+try{currentLang=localStorage.getItem('portfolio-lang')==='fr'?'fr':'en'}catch(e){}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+route();
